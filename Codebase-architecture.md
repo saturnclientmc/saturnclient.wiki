@@ -12,7 +12,7 @@ For example:
 
 ---
 
-# 🧩 Core Design Philosophy
+# Core Design Philosophy
 
 ### 1. Abstraction First
 
@@ -22,13 +22,18 @@ Everything that depends on Minecraft internals is abstracted behind:
 * `Ref` wrappers
 * `Provider` systems
 
+---
+
 ### 2. Version Isolation
 
 No Minecraft classes should leak into `common/`.
 
 If you need Minecraft-specific logic:
-➡️ Define an interface in `common/`
-➡️ Implement it in `versions/<version>/`
+
+* Define an interface in `common/`
+* Implement it in `versions/<version>/`
+
+---
 
 ### 3. Replace, Not Modify
 
@@ -39,15 +44,15 @@ Instead of directly modifying Minecraft behavior everywhere:
 
 ---
 
-# 📦 Module Overview
+# Module Overview
 
-## 🔹 `common/` — Cross-Version Layer
+## `common/` — Cross-Version Layer
 
 This is the **heart of the client**. It contains all logic that should not depend on a specific Minecraft version.
 
 ---
 
-## 🧠 `org.saturnclient.common.feature`
+## `org.saturnclient.common.feature`
 
 Defines **core feature interfaces** that represent game systems:
 
@@ -59,7 +64,7 @@ Defines **core feature interfaces** that represent game systems:
 
 These act as **contracts**.
 
-👉 Example:
+Example:
 
 ```java
 public interface RenderFeature {
@@ -75,7 +80,7 @@ versions/.../impl/features/render/RenderFeatureImpl.java
 
 ---
 
-## 🔌 `org.saturnclient.common.provider`
+## `org.saturnclient.common.provider`
 
 Provides **dependency injection** for version-specific implementations.
 
@@ -87,12 +92,12 @@ Key components:
 * `GLFWProvider` → Input abstraction
 * `RefConstructorProvider` → Creates `Ref` wrappers
 
-> [!INFO]
-> Think of this as the **bridge between common and version code**
+**Note:**
+This acts as the **bridge between common and version code**.
 
 ---
 
-## 🔗 `org.saturnclient.common.ref`
+## `org.saturnclient.common.ref`
 
 Wrapper layer around Minecraft classes.
 
@@ -108,23 +113,24 @@ Examples:
 * Avoid direct Minecraft dependencies in `common`
 * Allow version-safe access to game internals
 
-👉 These are implemented via Mixins in `versions/`
+These are implemented via Mixins in `versions/`.
 
 ---
 
-## ⚙️ `org.saturnclient.config`
+## `org.saturnclient.config`
 
-Handles **configuration and settings system**
+Handles the **configuration and settings system**.
 
 * `ConfigManager` → Load/save configs
 * `Property<T>` → Generic property system
-* Typed properties:
 
-  * `BoolProperty`
-  * `FloatProperty`
-  * `ColorProperty`
-  * `KeybindingProperty`
-  * etc.
+Typed properties include:
+
+* `BoolProperty`
+* `FloatProperty`
+* `ColorProperty`
+* `KeybindingProperty`
+* etc.
 
 Used heavily by:
 
@@ -133,7 +139,7 @@ Used heavily by:
 
 ---
 
-## 🧩 `org.saturnclient.mod`
+## `org.saturnclient.mod`
 
 The **modular system** for HUD and gameplay features.
 
@@ -141,7 +147,7 @@ Core classes:
 
 * `Mod` → Base module
 * `HudMod` → Renderable module
-* `ModManager` → Registry & lifecycle
+* `ModManager` → Registry and lifecycle
 * `ModSpec` → Metadata definition
 
 Concrete mods:
@@ -158,7 +164,7 @@ Examples:
 
 ---
 
-## 🎨 `org.saturnclient.ui`
+## `org.saturnclient.ui`
 
 Custom UI framework built on top of Minecraft rendering.
 
@@ -174,11 +180,11 @@ Custom UI framework built on top of Minecraft rendering.
 * `components/` → Higher-level UI blocks
 * `screens/` → Full screens (menus, editors)
 * `anim/` → Animation system
-* `resources/` → Fonts, textures
+* `resources/` → Fonts and textures
 
 ---
 
-## 🎭 `org.saturnclient.cosmetics`
+## `org.saturnclient.cosmetics`
 
 Handles:
 
@@ -193,7 +199,7 @@ Includes:
 
 ---
 
-## 🌐 `org.saturnclient.client`
+## `org.saturnclient.client`
 
 Handles **external services and player data**:
 
@@ -203,13 +209,13 @@ Handles **external services and player data**:
 
 ---
 
-# ⚙️ `versions/1.21.4/` — Implementation Layer
+# `versions/1.21.4/` — Implementation Layer
 
 This module contains **all Minecraft-specific code**.
 
 ---
 
-## 🔧 `impl.features`
+## `impl.features`
 
 Concrete implementations of feature interfaces:
 
@@ -219,30 +225,31 @@ Concrete implementations of feature interfaces:
 * etc.
 
 These connect:
-➡️ `common` abstractions
-➡️ actual Minecraft code
+
+* `common` abstractions
+* Actual Minecraft code
 
 ---
 
-## 🧬 `impl.mixins`
+## `impl.mixins`
 
-Mixin-based modifications to Minecraft:
+Mixin-based modifications to Minecraft.
 
-Examples:
+Examples include:
 
 * Rendering hooks
 * Entity behavior overrides
 * TPS tracking
 * Nametag rendering
 
-⚠️ Rules:
+Rules:
 
 * Never put mixins in `common`
 * Keep them minimal and focused
 
 ---
 
-## 🧱 `impl.provider`
+## `impl.provider`
 
 Version-specific implementations of providers:
 
@@ -254,16 +261,16 @@ These wire everything together at runtime.
 
 ---
 
-## 🎨 `impl.ui`
+## `impl.ui`
 
-Bridges UI system with Minecraft rendering:
+Bridges the UI system with Minecraft rendering:
 
 * `RenderScopeImpl`
 * `SaturnScreenFabric`
 
 ---
 
-## 🎭 `impl.cosmetics`
+## `impl.cosmetics`
 
 Rendering and loading of cosmetics:
 
@@ -273,9 +280,9 @@ Rendering and loading of cosmetics:
 
 ---
 
-## 🔗 `mixins` (root package)
+## `mixins` (root package)
 
-Implements `Ref` system via Mixins:
+Implements the `Ref` system via Mixins.
 
 Examples:
 
@@ -283,11 +290,11 @@ Examples:
 * `ItemStackMixin`
 * `TextMixin`
 
-These provide the **backing implementation** for `common.ref.*`
+These provide the **backing implementation** for `common.ref.*`.
 
 ---
 
-## 🚀 Entry Point
+## Entry Point
 
 ```
 org.saturnclient.saturnclient.SaturnClient
@@ -302,7 +309,7 @@ Initializes:
 
 ---
 
-# 🔄 Data Flow Overview
+# Data Flow Overview
 
 ```
 [ UI / Mods (common) ]
@@ -318,11 +325,11 @@ Initializes:
 
 ---
 
-# 🧑‍💻 Contributing Guidelines
+# Contributing Guidelines
 
-## ✅ When adding new functionality
+## When adding new functionality
 
-### If it's cross-version:
+### If it is cross-version:
 
 * Add it to `common/`
 * Use:
@@ -330,13 +337,13 @@ Initializes:
   * `Feature` interfaces
   * `Ref` wrappers
 
-### If it's version-specific:
+### If it is version-specific:
 
 * Implement it in `versions/<version>/impl`
 
 ---
 
-## 🚫 Do NOT:
+## Do NOT:
 
 * Import Minecraft classes in `common/`
 * Add mixins outside `versions/`
@@ -344,10 +351,8 @@ Initializes:
 
 ---
 
-## ✅ Prefer:
+## Prefer:
 
 * Interfaces over direct usage
 * Composition over inheritance
 * Clear separation of responsibilities
-
----
