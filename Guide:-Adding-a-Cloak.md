@@ -133,7 +133,7 @@ So your filenames must match exactly.
 
 Cloaks are not automatically usable just by being in `ALL_CLOAKS`.
 
-You must also contribute to [Our session server](https://github.com/saturnclientmc/server) by editing [src/cosmetics.rs](https://github.com/saturnclientmc/server/blob/master/src/cosmetics.rs), this makes the cloak buy able and equipable
+You must contribute to [Our session server](https://github.com/saturnclientmc/server) by editing [src/cosmetics.rs](https://github.com/saturnclientmc/server/blob/master/src/cosmetics.rs), this makes the cloak buy able and equipable
 
 ---
 
