@@ -30,6 +30,72 @@ For a full breakdown, see: **Codebase Architecture**
 
 ---
 
+# Versioning Strategy
+
+SaturnClient separates Minecraft versions at two levels:
+
+### Major versions → Git branches
+
+Major Minecraft versions are maintained as separate branches.
+
+Examples:
+
+```text
+1.20 → branch
+1.21 → branch
+```
+
+These branches may contain breaking changes and different implementations.
+
+---
+
+### Minor versions → `versions/` directory
+
+Within a branch, specific patch versions are implemented in:
+
+```text
+versions/<mc-version>/
+```
+
+Examples:
+
+```text
+versions/1.21.1/
+versions/1.21.4/
+```
+
+---
+
+### Summary
+
+```text
+Git branch (major version)
+    └── versions/<minor versions>
+            └── implementation code
+```
+
+---
+
+## Why this exists
+
+* Major versions often require **large architectural or mapping changes**
+* Minor versions typically only require **small implementation adjustments**
+* Keeps the repository manageable while still supporting multiple versions
+
+---
+
+## Example
+
+```text
+Branch: 1.21
+    ├── common/
+    └── versions/
+        ├── 1.21.1/
+        └── 1.21.4/
+```
+
+---
+
 # Git Notes (Important)
 
 The `common/` module is a **Git submodule**.
