@@ -133,13 +133,7 @@ So your filenames must match exactly.
 
 Cloaks are not automatically usable just by being in `ALL_CLOAKS`.
 
-They must also be present in:
-
-```java id="c6r9az"
-public static final List<String> availableCloaks
-```
-
-This list is typically populated at runtime (e.g. via API or initialization).
+You must also contribute to [Our session server](https://github.com/saturnclientmc/server) by editing [src/cosmetics.rs](https://github.com/saturnclientmc/server/blob/master/src/cosmetics.rs), this makes the cloak buy able and equipable
 
 ---
 
