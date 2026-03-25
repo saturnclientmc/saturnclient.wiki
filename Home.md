@@ -1,4 +1,4 @@
-# Welcome to the Saturn Client wiki
+# 🪐 Welcome to the Saturn Client wiki
 
 This wiki is for developers who want to understand the codebase and contribute.
 
