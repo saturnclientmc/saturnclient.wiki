@@ -279,6 +279,7 @@ Adding a cloak consists of:
 1. Adding texture files (`.png`, and `.gif` if animated)
 2. Registering the name in `Cloaks.java`
 3. Marking it as animated if needed
+4. Registering it on our [Server cosmetics.rs](https://github.com/saturnclientmc/server/blob/master/src/cosmetics.rs)
 
 Core rule:
 
